@@ -1,7 +1,8 @@
 # jumble specification
 
-How jumble behaves: its character sets, options, output, settings file, and
-terminal UI. This is the first authority for behavior (AGENTS.md, *Relay
+What jumble promises: its character sets, options, output, settings file, and
+terminal UI. It holds contracts, not every detail; the code and its tests
+record the rest. This is the first authority for behavior (AGENTS.md, *Relay
 workflow*); README.md is the user guide drawn from it, and the CLI help text and
 docstrings follow both. Decisions behind the rules are cited as `(DEC-n)` from
 `docs/decisions.md`.
@@ -139,9 +140,7 @@ does (§7.5), when its standard input and its standard output are both
 terminals. When either is not (`jumble | pbcopy`, `$(jumble)`, a script, a
 cron job), it prints as `jumble [options]` does with no options. Any argument
 at all, `--no-config` or `-c 1` included, means `jumble [options]`, which
-always prints; `jumble [options] tui` always opens the TUI. The arguments are
-the ones `main` is given, or `sys.argv[1:]` when it is given none, the same
-list argparse parses (DEC-21).
+always prints; `jumble [options] tui` always opens the TUI (DEC-21).
 
 | Option | Setting / effect |
 |---|---|
@@ -160,13 +159,8 @@ list argparse parses (DEC-21).
 | `--version` | print `jumble <version>` and exit |
 
 `--version` writes `jumble <version>` and a newline to stdout and exits 0,
-where `<version>` is the installed package's version,
-`importlib.metadata.version("jumble-cli")` (DEC-24). It acts when argparse
-reaches it, before any settings file is read, so a broken file doesn't stop
-it: arguments after it are never looked at, while an error in one before it
-(`jumble -n x --version`) is reported as usual. It is an option of `jumble`,
-not of `tui`, so `jumble tui --version` is an unrecognized argument. Being an
-argument, it never opens the TUI.
+where `<version>` is the installed `jumble-cli` package's version (DEC-24). It
+doesn't read the settings file, so a broken one doesn't stop it.
 
 `-o`, `--json`, and `--strength` are errors with `tui` (§6): the message is
 `OPTION can't be used with tui`, naming the first one given of `--output`,
@@ -293,7 +287,7 @@ A save takes these steps, in order (DEC-18):
 
 1. Read the file at the §5.1 path. A missing file, or one that is not UTF-8
    or not valid TOML as §5.1 reads it, is replaced: the save starts from the
-   template below (DEC-19). A file that exists but can't be read fails the
+   template below. A file that exists but can't be read fails the
    save (§7.4).
 2. Remove every top-level key that is not a setting name of §1, with its
    value.
@@ -382,196 +376,90 @@ traceback, and no `Exception ignored` line at exit (DEC-14).
 
 ## 7. Terminal UI
 
-The TUI follows corral's layout and habits: a one-line header, a controls pane
-beside a results pane, an error banner shown only when needed, toasts for
-outcomes, single-key actions listed in the footer, and the same behavior code
-as the command line (`jumble.generate`).
+The TUI shows the settings as controls beside the strings they last produced.
+It follows corral's habits: single-key actions listed in the footer, toasts
+for outcomes, and the same behavior code as the command line
+(`jumble.generate`). This section holds what users and the other front ends
+rely on; the code and its tests record layout, wording, and focus.
 
 It opens with `jumble tui` (with options before `tui`, §7.5), or with bare
 `jumble` in a terminal (§4, DEC-21).
 
-### 7.1 Layout
+### 7.1 Controls and results
 
-```text
-          jumble 0.2.0 — 62 characters · 95.3 bits per string
- length must be at least 1                                   ← error banner, only when invalid
- Length [16      ]  Count [10    ]   │ aB3dE9fGh2JkLmN4
- Sets                                │ pQ7rStUvW8xYz3Ab
-  [x] lower                          │ …
-  [ ] greek  …                       │
-  ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθ   │   ← set preview (§7.6)
-  ικλμνξοπρστυφχψω                   │
- Custom [                ]           │
- [ ] No look-alikes  [ ] One from each set
- [ ] No repeats      [ ] All unique  │
- g Jumble  c Copy  a Copy all  s Save  d Save defaults  , Settings  ? Help  q Quit
-```
-
-- Header: the title `jumble <version>`, the installed package's version
-  as `--version` prints it (§4), and as its dim subtitle exactly the §4.3
-  line (`strength_line`) for the current controls, updated on every
-  change to any control. Textual's header joins them with its own ` — `.
-- Controls pane: length and count inputs, a scrollable list of every named
-  set in canonical order to check or uncheck, the preview of the set under
-  that list's cursor (§7.6), the custom-characters input, and the four
-  options as checkboxes. A length or count input that doesn't parse
-  as an integer (empty, or `-` alone) counts as 0, so it shows §6's
-  `at least 1` message. In a terminal of 100 columns by 30 rows, every
-  control's label shows whole, `One from each set` included (issue #12).
-- Results pane: the latest strings, one per row, with a cursor, which goes to
-  the first string after each jumble. It shows at most the first 1000; a
-  final row then reads `… and N more (s saves all)` and can't be highlighted.
-  Copy all and save always use every string (DEC-11). Changing a control
-  doesn't change the results; only a jumble does.
-- Error banner: the §6 message (from `validate`) while the controls are
-  invalid; hidden otherwise. While they are invalid, `g` does nothing, the
-  header's subtitle is empty, and copying and saving use the last result's
-  strings.
-- A jumble that stops with §3.4's give-up error leaves the results and the
-  cursor as they were and shows the §6 message in an error toast; the
-  controls stay valid, so the banner stays hidden (DEC-15).
+- The controls are the settings of §1, with every named set listed in
+  canonical order. A length or count that isn't an integer counts as 0.
+- The header shows the version, as `--version` does (§4), and the §4.3 line
+  for the controls as they stand.
+- Only a jumble changes the results; changing a control doesn't. The results
+  list at most the first 1000 strings and say how many more there are;
+  copying all and saving use every string (DEC-11).
+- While the controls are invalid, a banner shows the §6 message, jumbling does
+  nothing, and copying and saving use the last result's strings.
+- A jumble that gives up (§3.4) says so with the §6 message and keeps the last
+  result.
+- In a terminal of 100 columns by 30 rows, every control's label shows whole
+  (issue #12).
 
 ### 7.2 Keys
 
 | Key | Action |
 |---|---|
 | `g` | jumble: generate with the current controls |
-| `c` | copy the string under the cursor; the toast says `Copied` |
-| `a` | copy all strings, one per line; the toast says `Copied N strings` (`Copied 1 string` for one) |
+| `c` | copy the string under the cursor |
+| `a` | copy all strings, one per line |
 | `s` | save all strings to a new file (§7.3) |
 | `d` | save the current controls as the defaults (§7.4) |
 | `,` | open the settings screen (§7.4) |
 | `?` | open the help screen (§7.6) |
 | `q` | quit |
 
-Until a jumble has produced strings (the TUI can start with invalid
-controls, §7.5), `c`, `a`, and `s` do nothing.
-
-The TUI starts with focus on the results pane and jumbles once at start. An
-input swallows letter keys, so in an input `enter` jumbles (as `g` does, so
-not while the controls are invalid) and moves focus to the results pane, and
-`escape` moves focus there without jumbling. There is no
-Jumble button (DEC-12).
+The TUI jumbles once at start, with focus on the results so that the keys
+work. An input takes letter keys as text, so there `enter` jumbles and
+`escape` leaves. There is no Jumble button (DEC-12).
 
 ### 7.3 Saving strings
 
-`s` writes every string, one per line, to `jumble-<epoch>-<count>.txt` in the
-current directory, where `<epoch>` is Unix seconds (`int(time.time())`) and
-`<count>` is the number of strings saved, which is the last result's even
-while the controls are invalid. The file holds the same bytes as `jumble`'s
-lines output (§4.1): UTF-8, each string followed by `\n`. The toast is
-`Saved NAME`, where `NAME` is the file name as written. If that file exists it
-writes nothing and the error toast is `NAME exists; nothing saved`: it never
-overwrites (DEC-13), and the check and the write are one exclusive create, so
-no race can replace a file. Any other failed write is the error toast
-`can't save NAME: REASON`, with `REASON` as in §6, and leaves no partial file.
+`s` writes every string to `jumble-<epoch>-<count>.txt` in the current
+directory, where `<epoch>` is Unix seconds and `<count>` is the number of
+strings saved. The file holds the same bytes as `jumble`'s lines output
+(§4.1). A save never overwrites a file (DEC-13), and one that fails leaves no
+partial file.
 
 ### 7.4 Saving defaults
 
-Two routes write the settings file (§5.3) and confirm its path in a toast:
+Two routes write the settings file (§5.3):
 
-- `d` saves the main screen's current controls as they stand. While they are
-  invalid (§7.1) it writes nothing and shows the banner's §6 message in an
-  error toast, so a save never writes a file the command line would refuse.
-- `,` opens a settings screen: a form with every setting of §1, filled from
-  the settings file (or the built-in defaults), the file's path, and Save and
-  Cancel. Save validates (§6), writes the file, closes the screen, and sets the
-  main screen's controls to the saved values; Cancel and `escape` close it
-  without change. Main-screen keys don't act while it is open (DEC-20):
-  - The form holds the same controls as the main screen's controls pane
-    (§7.1), with the same labels and the same reading of an input that
-    doesn't parse. It is filled with the file's values over the built-in
-    defaults, merged as §5.2 merges them with no command line: a file of
-    `custom = "abc"` alone checks no set, and a file that chooses no
-    characters checks the default sets. The command line's options and the
-    main screen's controls play no part. If the file can't be read or is
-    invalid (§5.1), the form is filled with the built-in defaults and the
-    §6 message (without `jumble: error: `) shows in an error toast, as at
-    start, so Save repairs the file. The path shown is the §5.1 path as it
-    resolves when the screen opens, written as §5.1 says.
-  - Save is the Save button, or `enter` in one of the form's inputs. It
-    validates the form as the main screen's banner does (§7.1). While the
-    form is invalid, Save writes nothing, keeps the screen open, and shows
-    the §6 message in an error toast. A save that fails keeps the screen
-    open and changes nothing on the main screen. A save that succeeds sets
-    every main-screen control to the saved values, so the banner and the
-    subtitle follow them; it doesn't jumble, and the results stay as they
-    were (§7.1).
-  - Nothing typed or chosen in the form reaches the main screen except
-    through a successful Save.
-  - Focus starts on the form's first control, the Length input. Its only
-    key of its own is `escape`.
-  - The screen is a dialog titled `Settings` holding, from the top, the
-    path, the form, and Save and Cancel. The path is shown whole, wrapped
-    onto as many lines as it needs when it is wider than the dialog, never
-    cut short. The path and the buttons always show: when the terminal is
-    too short for the whole dialog, only the form scrolls, so Save and
-    Cancel never need a scroll to reach (DEC-23). When it is tall enough,
-    the dialog is only as tall as its contents: Save and Cancel sit on the
-    row after the form's last row, with no blank rows between, and the
-    dialog stays centered. Both hold as the terminal is resized with the screen
-    open (DEC-26).
+- `d` saves the main screen's controls as they stand.
+- `,` opens a settings screen, a form on the settings file itself: it starts
+  from the file's values over the built-in defaults (§5.2 with no command
+  line), not from the main screen. Saving it also sets the main screen's
+  controls to the saved values, without jumbling; leaving it any other way
+  changes nothing (DEC-20).
 
-Either route writes to the §5.1 path as it resolves at the time of the save,
-even when the TUI was started with `--no-config`. A successful save's toast
-is `Saved defaults to PATH`. A save that fails (the file exists but can't be
-read, or the write fails) shows the error toast `can't save PATH: REASON`,
-with `REASON` as in §6. `PATH` is written as in §5.1 (DEC-18).
+Neither saves invalid settings (§6), so a save never writes a file the command
+line would refuse. Either writes to the §5.1 path as it resolves at the time
+of the save, even when the TUI was started with `--no-config`, and reports the
+path, or why the save failed (DEC-18).
 
 When the settings file is invalid, the TUI starts from the built-in defaults
 and the command line's options, as if `--no-config` were given, and shows the
-§6 message (without `jumble: error: `) in an error toast; saving replaces the
-invalid values (DEC-17).
+§6 message. The settings screen does the same, from the built-in defaults.
+Saving then repairs the file (DEC-17).
 
 ### 7.5 Starting values
 
 The TUI's controls start from the effective settings (§5.2), including any
-options given before `tui` on the command line; with no `-s` and no
-`--custom`, the default sets are checked, as on the command line. Before the
-TUI starts, the command line rejects what the controls can't hold: an unknown
-or empty `-s` name is §6's `unknown character set: 'NAME'`, exit 2, naming the
-first such name as given. Any other invalid starting value starts the TUI with
-the error banner shown and no strings, so `c`, `a`, and `s` do nothing until a
-jumble succeeds (§7.2) (DEC-16).
+options given before `tui` on the command line. Before the TUI starts, the
+command line rejects what the controls can't hold: an unknown or empty `-s`
+name is §6's `unknown character set: 'NAME'`, exit 2, naming the first such
+name as given. Any other invalid starting value starts the TUI with the error
+banner shown and no strings (DEC-16).
 
 ### 7.6 Seeing the sets' characters
 
-Two places show what each named set holds (DEC-22). Both show a set's
-characters the same way: every character of the set as §2.1 defines it, in
-its order, with nothing between them, wrapped at the width they have. The
-other controls change nothing in them: `no_ambiguous` and the other chosen
-sets (§2.4) remove no character, since they describe the set, and the
-subtitle describes the alphabet. `space`, whose one character can't be seen,
-shows `(the space character)` instead.
-
-- **Preview.** Under the Sets list, a preview four lines tall shows the
-  characters of the set under the list's cursor. It is inset one column at
-  each side, so its text starts inside the left border of the Sets list and
-  the Custom input around it, and has no border and no padding above or
-  below, since at 100 × 30 the pane has no row to spare (§7.1, DEC-25). Four
-  lines hold the largest set at the width that leaves. The cursor starts on
-  the first set, `lower`, and the preview follows it as it moves, by key or
-  by click; checking or unchecking a set doesn't move it. The preview is
-  part of the controls (§7.1), so the settings form has one too, following
-  the form's own list (§7.4). It is text only: it takes no focus and has no
-  keys.
-- **Help screen.** `?` opens it over the main screen: a dialog titled `Help`
-  listing every named set in canonical order, each as its name and size on
-  one line (`greek · 48 characters`, `space · 1 character`) with its
-  characters below, then a note on each other control, one per line:
-
-  ```text
-  Length: characters per string, at least 1
-  Count: how many strings, at least 1
-  Custom: extra characters, drawn as one more set
-  No look-alikes: leave out 0 O o l 1 I | ` ' " ; : . , -
-  One from each set: at least one character from every chosen set
-  No repeats: no character twice within a string
-  All unique: no string twice in the output
-  ```
-
-  The look-alikes are §3.1's, in its order. The dialog scrolls with the
-  arrow and page keys and the mouse wheel. `escape` or `?` closes it; it
-  changes no control, and main-screen keys don't act while it is open, as
-  with the settings screen (DEC-20). `?` works whether or not the controls
-  are valid. In an input, `?` is typed like any other character (§7.2).
+A preview of the set under the Sets list's cursor, and a help screen (`?`)
+that lists every named set with a note on each other control, show what the
+sets hold. Both show every character of a set as §2.1 defines it, whatever the
+other controls are: they describe the set, and the §4.3 line describes the
+alphabet (DEC-22).

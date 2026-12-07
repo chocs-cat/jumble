@@ -3,11 +3,15 @@
 Settled questions, so they aren't reopened by accident. Each entry says what
 was decided and why, and is cited from the docs and the code as `(DEC-n)`.
 
+- An entry is a choice that had real alternatives and that the maintainer
+  ruled on. Implementation details (wording, layout, internal structure) are
+  not entries: the code and its tests record them.
 - Add new entries at the end, numbered one past the greatest existing ID,
   with the month they were settled.
 - To change one, discuss it first, then edit the entry in place (don't delete
-  it): say what replaced it, when, and why, and update every doc and code site
-  that cites it. Never give a changed decision a new ID.
+  it) and add one line: "Changed YYYY-MM: … because …". Update every doc and
+  code site that cites it. Never give a changed decision a new ID, and never
+  append "clarified" paragraphs: if the wording was unclear, fix the wording.
 
 Each entry has this shape:
 
@@ -28,10 +32,6 @@ sample, and shuffle comes from the `secrets` module, built on
 seeding in tests: its generator is predictable, and one stray use would make
 output unfit for secrets without any visible sign. Tests check lengths and
 alphabets rather than exact values.
-
-Amended 2026-10 at the review of P0001-C01: the first sentence named
-`secrets.choice`, which contradicted DEC-6 and spec §3; the rule (`secrets`,
-never `random`) is unchanged.
 
 *Where:* AGENTS.md (Conventions), `src/jumble/generate.py`.
 
@@ -179,15 +179,7 @@ reporting `can't write None`.
 
 ## DEC-15: A TUI jumble that gives up is a toast, not the banner (2026-10)
 
-`unique`'s give-up (§3.4) can't be checked before drawing, so it can happen
-with controls that validate. The banner means "these controls can't produce
-strings" and clears when a control changes; a give-up is the outcome of one
-draw, and the same controls may succeed next time. So it is an error toast,
-like corral's other outcomes, and the last result stays, so copying and saving
-still have something to use. Raising it unhandled, as the first TUI did, quit
-the app. Added at the review of P0001-C03.
-
-*Where:* docs/spec.md §7.1.
+Retired 2026-12: an implementation detail; the code and its tests record it.
 
 ## DEC-16: `jumble … tui` rejects only what the controls can't hold (2026-10)
 
@@ -239,16 +231,7 @@ the settings screen all show one form. Added at the review of P0001-C05.
 
 ## DEC-19: A save judges a file's TOML as reading does (2026-10)
 
-A save (spec §5.3 step 1) keeps a file only when it is valid TOML to the
-reader, `tomllib`, which §5.1 and §6 use; only then does tomlkit edit it.
-tomlkit parses TOML 1.1, which the `tomllib` of Python 3.13 (TOML 1.0)
-rejects: a file holding `custom = "\x41"` is `custom = "A"` to tomlkit, so a
-save of `custom = "A"` would keep that line as equal and write a file the
-command line refuses. Trusting tomlkit's parse alone was the alternative; a
-save would then report success over a file that still breaks every run.
-Added during P0001-C06-a.
-
-*Where:* docs/spec.md §5.3.
+Retired 2026-12: an implementation detail; the code and its tests record it.
 
 ## DEC-20: The settings screen edits the file, not the session (2026-10)
 
@@ -308,15 +291,7 @@ alone (a key press to learn what the cursor is already on). Added 2026-10-11, fr
 
 ## DEC-23: The settings screen pins its path and buttons (2026-10)
 
-The settings dialog scrolled as a whole, so a path that wrapped pushed Save
-and Cancel below the fold (issue #19), and the set preview (DEC-22) makes
-the form taller still. Now the path and the buttons always show and only the
-form scrolls. Cutting the path short from the left, to keep it on one line,
-was the alternative; the path is the one thing the screen shows that the
-main screen doesn't, and two deep paths can differ only in the part cut
-away. Added 2026-10-11, from issue #19.
-
-*Where:* docs/spec.md §7.4.
+Retired 2026-12: an implementation detail; the code and its tests record it.
 
 ## DEC-24: Published as `jumble-cli` on PyPI and `jumble` in the chocs-cat tap (2026-10)
 
@@ -341,33 +316,8 @@ one, printing the version the TUI header shows.
 
 ## DEC-25: The set preview is inset one column, inside the controls' borders (2026-10)
 
-The set preview (DEC-22) began at the controls pane's left edge, under the
-left border of the bordered Sets list and Custom input, so it read as
-outside them (issue #31). Now one column of padding at each side starts its
-text in the first column inside those borders. Insetting it to the list's
-checkboxes (two columns) or to the `Sets` and `Custom` titles and the typed
-custom text (three) were the alternatives; each costs more width, and the
-first column inside the borders is the one edge the boxes share. A
-border or vertical padding is ruled out: at 100 × 30 the pane has no spare
-row. Four lines still hold `box` and `emoji-faces` at the 51 columns left on
-the main screen and the 50 in the settings form. Added 2026-10-28, from
-issue #31.
-
-*Where:* docs/spec.md §7.1, §7.6.
+Retired 2026-12: an implementation detail; the code and its tests record it.
 
 ## DEC-26: The settings dialog fits its contents on a tall terminal (2026-10)
 
-The layout that pins the settings dialog's path and buttons (DEC-23) also
-stretched the form to the terminal's height, so on a terminal taller than
-the dialog needs, blank rows sat between the last option and Save and
-Cancel: five at 100 × 40 with a two-line path (issue #29). Now the dialog
-is only as tall as its contents, and the pinning holds when it isn't tall
-enough. Filling the height was the alternative; it leaves the buttons away
-from the form they act on, for no gain.
-
-No Textual 8.2.8 stylesheet does both (#29 lists the shapes probed), so the
-form's height follows its contents up to a cap the screen sets: the rows the
-path and the buttons leave, recomputed on every resize. Added 2026-10-28,
-from issue #29.
-
-*Where:* docs/spec.md §7.4.
+Retired 2026-12: an implementation detail; the code and its tests record it.
