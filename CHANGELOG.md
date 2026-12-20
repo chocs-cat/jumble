@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/chocs-cat/jumble/compare/v0.1.2...v0.2.0) (2026-12-20)
+
+
+### Features
+
+* **tui:** label the number inputs String Length and String Count ([#61](https://github.com/chocs-cat/jumble/issues/61)) ([e4ad29f](https://github.com/chocs-cat/jumble/commit/e4ad29f61724ccc7748058039272d465429e3e7a))
+
 ## [0.1.2](https://github.com/chocs-cat/jumble/compare/v0.1.1...v0.1.2) (2026-10-28)
 
 
