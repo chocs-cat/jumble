@@ -80,6 +80,8 @@ jobs:
         run: |
           set -euo pipefail
           brew tap chocs-cat/tap
+          # Homebrew loads a third-party tap's formulae only once it is trusted.
+          brew trust chocs-cat/tap
           brew audit --strict chocs-cat/tap/jumble
           brew install chocs-cat/tap/jumble
           test "$(jumble --version)" = "jumble $VERSION"
