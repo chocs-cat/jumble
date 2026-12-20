@@ -768,8 +768,8 @@ async def test_the_form_holds_the_main_screens_controls() -> None:
         await open_settings(pilot)
         screen = app.screen
         for selector, title in (
-            ("#length", "Length"),
-            ("#count", "Count"),
+            ("#length", "String Length"),
+            ("#count", "String Count"),
             ("#charsets", "Sets"),
             ("#custom", "Custom"),
         ):
@@ -1197,11 +1197,32 @@ def rendered(widget: Widget) -> str:
 
 
 LABELS = [(f"#{wid}", label) for wid, label, _ in tui.OPTIONS] + [
-    ("#length", "Length"),
-    ("#count", "Count"),
+    ("#length", "String Length"),
+    ("#count", "String Count"),
     ("#charsets", "Sets"),
     ("#custom", "Custom"),
 ]
+
+
+def title_contrast(widget: Widget, title: str) -> float:
+    """How far apart, in RGB distance, `title`'s colour in `widget`'s border is from
+    the colour behind it."""
+    size = widget.region
+    for line in widget.render_lines(Region(0, 0, size.width, size.height)):
+        for segment in line:
+            if title in segment.text and segment.style and segment.style.color:
+                fg = segment.style.color.get_truecolor()
+                bg = segment.style.bgcolor.get_truecolor() if segment.style.bgcolor else fg
+                return sum((a - b) ** 2 for a, b in zip(fg, bg, strict=True)) ** 0.5
+    raise AssertionError(f"{title!r} not drawn")
+
+
+async def test_the_number_labels_show_without_focus() -> None:
+    app = JumbleApp()
+    async with app.run_test(size=SIZE):
+        assert not isinstance(app.focused, Input)
+        for selector, title in (("#length", "String Length"), ("#count", "String Count")):
+            assert title_contrast(app.query_one(selector), title) > 100, selector
 
 
 async def test_every_label_shows_whole() -> None:
@@ -1381,8 +1402,8 @@ HELP_HEADINGS = [
     "box · 160 characters",
 ]
 HELP_NOTES = [
-    "Length: characters per string, at least 1",
-    "Count: how many strings, at least 1",
+    "String Length: characters per string, at least 1",
+    "String Count: how many strings, at least 1",
     "Custom: extra characters, drawn as one more set",
     "No look-alikes: leave out 0 O o l 1 I | ` ' \" ; : . , -",
     "One from each set: at least one character from every chosen set",

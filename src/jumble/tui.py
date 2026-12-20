@@ -77,8 +77,8 @@ def controls(start: Settings) -> list[Widget]:
     """
     return [
         Horizontal(
-            titled(Input(str(start.length), id="length", type="integer"), "Length"),
-            titled(Input(str(start.count), id="count", type="integer"), "Count"),
+            titled(Input(str(start.length), id="length", type="integer"), "String Length"),
+            titled(Input(str(start.count), id="count", type="integer"), "String Count"),
             id="numbers",
         ),
         titled(
@@ -255,8 +255,8 @@ class HelpScreen(ModalScreen[None]):
                 yield Static(characters(name), classes="set-body", markup=False)
             # Exact control notes and look-alikes from §7.6 and §3.1.
             for note in (
-                "Length: characters per string, at least 1",
-                "Count: how many strings, at least 1",
+                "String Length: characters per string, at least 1",
+                "String Count: how many strings, at least 1",
                 "Custom: extra characters, drawn as one more set",
                 "No look-alikes: leave out 0 O o l 1 I | ` ' \" ; : . , -",
                 "One from each set: at least one character from every chosen set",
@@ -288,6 +288,8 @@ class JumbleApp(App[None]):
     #buttons Button { margin-left: 1; }
     #numbers { height: auto; }
     #numbers Input { width: 1fr; }
+    /* Blurred, an input's title takes its faint border colour; keep these readable (§7.1). */
+    #numbers Input { border-title-color: $foreground; }
     #charsets { height: 12; }
     #preview { height: 4; padding: 0 1; }
     #options { grid-size: 2; height: auto; }
