@@ -32,6 +32,9 @@ behavior; README.md covers usage.
   chunk branch keep their relay titles (`P0001-C01-a: …`).
 - CI must pass before a merge; don't bypass a failing required check (no
   `gh pr merge --admin`).
+- CI runs `make check` on one Linux job, on the Python `.python-version`
+  pins; change the matrix in `[repokit.ci]` in `.agents/repokit.toml`, and
+  keep it small: a job needs a reason there.
 - Keep `docs/spec.md`, README.md, and the CLI help text in step with any
   behavior change, in the same pull request.
 
@@ -56,7 +59,10 @@ The roadmap is the issue list on `chocs-cat/jumble`. Keep it current:
 
 ## Releases
 
-Releases are automated with release-please, from Conventional Commits.
+Releases are automated with release-please, from Conventional Commits. To
+cut one, use repokit's release skill (`repokit:release`): it reviews the
+release pull request against its commits, merges it on the maintainer's
+go-ahead, and verifies what that publishes.
 
 - **Conventional Commits** for pull request titles (CI checks them): `feat:`,
   `fix:`, `perf:`, `docs:`, `refactor:`, `test:`, `ci:`, `build:`, `chore:`,
