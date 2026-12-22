@@ -1196,12 +1196,13 @@ def rendered(widget: Widget) -> str:
     return "\n".join(s.text for s in widget.render_lines(Region(0, 0, size.width, size.height)))
 
 
-LABELS = [(f"#{wid}", label) for wid, label, _ in tui.OPTIONS] + [
+BORDER_LABELS = [
     ("#length", "String Length"),
     ("#count", "String Count"),
     ("#charsets", "Sets"),
     ("#custom", "Custom"),
 ]
+LABELS = [(f"#{wid}", label) for wid, label, _ in tui.OPTIONS] + BORDER_LABELS
 
 
 def title_contrast(widget: Widget, title: str) -> float:
@@ -1217,12 +1218,14 @@ def title_contrast(widget: Widget, title: str) -> float:
     raise AssertionError(f"{title!r} not drawn")
 
 
-async def test_the_number_labels_show_without_focus() -> None:
+async def test_the_border_labels_show_without_focus() -> None:
     app = JumbleApp()
-    async with app.run_test(size=SIZE):
-        assert not isinstance(app.focused, Input)
-        for selector, title in (("#length", "String Length"), ("#count", "String Count")):
-            assert title_contrast(app.query_one(selector), title) > 100, selector
+    async with app.run_test(size=SIZE) as pilot:
+        for screen in (app.screen, await open_settings(pilot)):
+            screen.set_focus(None)
+            await pilot.pause()
+            for selector, title in BORDER_LABELS:
+                assert title_contrast(screen.query_one(selector), title) > 100, selector
 
 
 async def test_every_label_shows_whole() -> None:
