@@ -34,13 +34,13 @@ pieces = ["check", "ci", "dependabot", "release-please", "roadmap", "protection"
 # and puts back a matrix edited there by hand. Keep it small: each job past
 # the first needs a reason, and later update runs ask whether it still holds.
 [repokit.ci]
-# The floor is going to 3.11 (#58). The newest release (3.14) gets no job of
-# its own: the maintainer kept CI to one job.
-supports = "python >=3.13"
+# The one job runs the floor. The newest release (3.14) gets no job of its own:
+# the maintainer kept CI to one job.
+supports = "python >=3.11"
 
 [[repokit.ci.job]]
 name = "check"
 system = "linux"
-versions = ["3.13"]  # the version .python-version pins
+versions = ["3.11"]  # the version .python-version pins
 where = "github"
 reason = ""

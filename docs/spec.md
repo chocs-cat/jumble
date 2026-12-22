@@ -75,6 +75,9 @@ more set, named `custom`, placed after every named set. Repeated characters
 count once and keep their first position. Each code point is one character.
 A control (Unicode category `Cc`, `Cf`, `Cs`, `Co`, `Cn`) or combining (`M*`)
 character in `CHARS` is an error (§6) (DEC-4).
+Categories come from the Unicode data of the Python running jumble, so a
+character newer than that data counts as unassigned (`Cn`) and is refused:
+Python 3.11 has Unicode 14, so it refuses U+1FAE8, added in Unicode 15.
 
 ### 2.4 Building the alphabet
 

@@ -27,7 +27,7 @@ uv tool install jumble-cli
 ```
 
 This installs the `jumble-cli` package from PyPI (`jumble` is taken there)
-into its own environment. It needs Python 3.13 or later;
+into its own environment. It needs Python 3.11 or later;
 `pipx install jumble-cli` works the same way.
 
 ### From a checkout
