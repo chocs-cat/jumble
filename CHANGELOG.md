@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/chocs-cat/jumble/compare/v0.2.0...v0.3.0) (2026-12-22)
+
+
+### Features
+
+* support Python 3.11 and later ([#66](https://github.com/chocs-cat/jumble/issues/66)) ([a6ccc96](https://github.com/chocs-cat/jumble/commit/a6ccc9669ea767cb8ccccf827444c10edba007e4)), refs [#58](https://github.com/chocs-cat/jumble/issues/58)
+
+
+### Bug Fixes
+
+* **tui:** keep the Sets and Custom labels readable without focus ([#68](https://github.com/chocs-cat/jumble/issues/68)) ([d63a881](https://github.com/chocs-cat/jumble/commit/d63a88115f2106c0d316f62b636fb0b8ad775ced)), refs [#63](https://github.com/chocs-cat/jumble/issues/63)
+
 ## [0.2.0](https://github.com/chocs-cat/jumble/compare/v0.1.2...v0.2.0) (2026-12-20)
 
 
