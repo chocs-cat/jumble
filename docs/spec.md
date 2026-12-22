@@ -404,7 +404,8 @@ It opens with `jumble tui` (with options before `tui`, §7.5), or with bare
 - In a terminal of 100 columns by 30 rows, every control's label shows whole
   (issue #12).
 - The length and count inputs are labelled `String Length` and
-  `String Count`, and those labels stay readable whether or not the input
+  `String Count`.
+- A label in a control's border stays readable whether or not the control
   has focus.
 
 ### 7.2 Keys

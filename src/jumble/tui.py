@@ -53,6 +53,7 @@ def parse_int(value: str) -> int:
 def titled(widget: Widget, title: str) -> Widget:
     """`widget`, labelled in its border."""
     widget.border_title = title
+    widget.add_class("titled")
     return widget
 
 
@@ -288,8 +289,8 @@ class JumbleApp(App[None]):
     #buttons Button { margin-left: 1; }
     #numbers { height: auto; }
     #numbers Input { width: 1fr; }
-    /* Blurred, an input's title takes its faint border colour; keep these readable (§7.1). */
-    #numbers Input { border-title-color: $foreground; }
+    /* Blurred, a control's title takes its faint border colour; keep it readable (§7.1). */
+    .titled { border-title-color: $foreground; }
     #charsets { height: 12; }
     #preview { height: 4; padding: 0 1; }
     #options { grid-size: 2; height: auto; }
