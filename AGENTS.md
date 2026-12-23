@@ -91,9 +91,9 @@ One-time setup, for publishing to work:
 - The `RELEASE_PLEASE_TOKEN` repository secret, so release pull requests run
   CI without approval (exists).
 - The `TAP_TOKEN` repository secret: Contents read/write on
-  `johnfoland/homebrew-tap` alone.
+  `johnfoland/homebrew-tap` alone (exists).
 - A PyPI trusted publisher for `jumble-cli`: owner `johnfoland`, repository
-  `jumble`, workflow `release.yml`, environment `pypi`.
+  `jumble`, workflow `release.yml`, environment `pypi` (exists).
 
 ## Conventions
 
