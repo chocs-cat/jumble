@@ -321,3 +321,13 @@ Retired 2026-12: an implementation detail; the code and its tests record it.
 ## DEC-26: The settings dialog fits its contents on a tall terminal (2026-10)
 
 Retired 2026-12: an implementation detail; the code and its tests record it.
+
+## DEC-27: The Homebrew formula is tested on Linux (2026-12)
+
+The Formula workflow audits, installs, and runs the formula on a Linux
+runner. It used macOS, but for v0.3.0 GitHub had no hosted macOS runner to
+give the job, so it was cancelled after 15 minutes without testing anything.
+The cost is that a formula problem only macOS has is no longer caught before
+users meet it.
+
+*Where:* `.github/workflows/formula.yml`; AGENTS.md *Releases*.

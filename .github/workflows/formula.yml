@@ -72,7 +72,7 @@ jobs:
 
   install:
     needs: tap
-    # Linux: a hosted macOS runner can be too scarce to get at all.
+    # Linux: a hosted macOS runner can be too scarce to get at all (DEC-27).
     runs-on: ubuntu-latest
     steps:
       - name: Audit it, install it from the tap and run it
