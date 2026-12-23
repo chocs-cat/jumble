@@ -293,13 +293,13 @@ alone (a key press to learn what the cursor is already on). Added 2026-10-11, fr
 
 Retired 2026-12: an implementation detail; the code and its tests record it.
 
-## DEC-24: Published as `jumble-cli` on PyPI and `jumble` in the chocs-cat tap (2026-10)
+## DEC-24: Published as `jumble-cli` on PyPI and `jumble` in the johnfoland tap (2026-10)
 
-Releases go to PyPI and to the chocs-cat Homebrew tap as well as GitHub, so
-`brew install chocs-cat/tap/jumble` works (issue #34), following
+Releases go to PyPI and to the johnfoland Homebrew tap as well as GitHub, so
+`brew install johnfoland/tap/jumble` works (issue #34), following
 chocs-cat/tack: a trusted-publishing job uploads to PyPI, and a formula
 built from the PyPI sdist, with each runtime dependency at the version the
-release's `uv.lock` pins, goes to `chocs-cat/homebrew-tap`. The PyPI
+release's `uv.lock` pins, goes to `johnfoland/homebrew-tap`. The PyPI
 distribution is `jumble-cli`, because `jumble` there is an unrelated 0.0.1;
 the command, the import package, and the Homebrew formula stay `jumble`,
 since homebrew/core has none. 0.1.0 is the first published version, so it
@@ -311,6 +311,9 @@ backend itself is built from source: `uv_build` is a Rust crate, `hatchling`
 pure Python, and tack's and corral's formulas already install with it. The
 formula's test runs `jumble --version`, which the command lacked, so it gains
 one, printing the version the TUI header shows.
+
+Changed 2026-12: the tap is `johnfoland/tap`, no longer `chocs-cat/tap`,
+because the formula moved with the repository (DEC-28).
 
 *Where:* docs/spec.md §4, §7.1; README.md *Install*; AGENTS.md *Releases*.
 
@@ -331,3 +334,13 @@ The cost is that a formula problem only macOS has is no longer caught before
 users meet it.
 
 *Where:* `.github/workflows/formula.yml`; AGENTS.md *Releases*.
+
+## DEC-28: The repository and its formula live under johnfoland (2026-12)
+
+The repository moves from the `chocs-cat` organization to `johnfoland`, and
+the formula from `chocs-cat/tap` to `johnfoland/tap`, with a
+`tap_migrations.json` entry in the old tap so installs follow. Only jumble's
+formula moves; the other formulae stay in `chocs-cat/tap`.
+
+*Where:* `.github/workflows/formula.yml`; README.md *Install*; AGENTS.md
+*Releases*.

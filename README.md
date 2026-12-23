@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/chocs-cat/jumble/master/docs/logo-dark.svg">
-  <img alt="jumble" src="https://raw.githubusercontent.com/chocs-cat/jumble/master/docs/logo-light.svg" height="64">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnfoland/jumble/master/docs/logo-dark.svg">
+  <img alt="jumble" src="https://raw.githubusercontent.com/johnfoland/jumble/master/docs/logo-light.svg" height="64">
 </picture>
 
 jumble generates random strings — passwords, tokens, test data — from the
@@ -15,10 +15,10 @@ the `jumble` command.
 ### Homebrew
 
 ```sh
-brew install chocs-cat/tap/jumble
+brew install johnfoland/tap/jumble
 ```
 
-The formula lives in the `chocs-cat/tap` tap and brings its own Python.
+The formula lives in the `johnfoland/tap` tap and brings its own Python.
 
 ### PyPI
 
@@ -254,7 +254,7 @@ why. A save doesn't jumble: the strings stay until the next `g`.
 it saves nothing and says so. The file holds the same bytes as `jumble`'s
 output: UTF-8, one string per line.
 
-![The jumble TUI: controls on the left, ten strings on the right](https://raw.githubusercontent.com/chocs-cat/jumble/master/docs/tui.svg)
+![The jumble TUI: controls on the left, ten strings on the right](https://raw.githubusercontent.com/johnfoland/jumble/master/docs/tui.svg)
 
 ## Development
 
@@ -266,4 +266,4 @@ make fix     # apply formatting and safe lint fixes
 
 ## License
 
-MIT; see [LICENSE](https://github.com/chocs-cat/jumble/blob/master/LICENSE).
+MIT; see [LICENSE](https://github.com/johnfoland/jumble/blob/master/LICENSE).

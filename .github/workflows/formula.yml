@@ -1,11 +1,11 @@
 name: Formula
 
 # Write the Homebrew formula for a version on PyPI, push it to
-# chocs-cat/homebrew-tap, then audit it, install it from the tap on Linux and
+# johnfoland/homebrew-tap, then audit it, install it from the tap on Linux and
 # run it. The release workflow calls this after publishing; run it by hand to
-# redo a version's formula. Pushing needs the TAP_TOKEN secret (an organization
-# secret): a fine-grained token with Contents read/write on
-# chocs-cat/homebrew-tap alone.
+# redo a version's formula. Pushing needs the TAP_TOKEN repository
+# secret: a fine-grained token with Contents read/write on
+# johnfoland/homebrew-tap alone.
 
 on:
   workflow_call:
@@ -44,7 +44,7 @@ jobs:
           VERSION: ${{ inputs.version }}
       - uses: actions/checkout@v7
         with:
-          repository: chocs-cat/homebrew-tap
+          repository: johnfoland/homebrew-tap
           token: ${{ secrets.TAP_TOKEN }}
           path: tap
       - name: Push it to the tap
@@ -82,10 +82,10 @@ jobs:
           set -euo pipefail
           # The image has Homebrew, but not on PATH.
           eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-          brew tap chocs-cat/tap
+          brew tap johnfoland/tap
           # Homebrew loads a third-party tap's formulae only once it is trusted.
-          brew trust chocs-cat/tap
-          brew audit --strict chocs-cat/tap/jumble
-          brew install chocs-cat/tap/jumble
+          brew trust johnfoland/tap
+          brew audit --strict johnfoland/tap/jumble
+          brew install johnfoland/tap/jumble
           test "$(jumble --version)" = "jumble $VERSION"
-          brew test chocs-cat/tap/jumble
+          brew test johnfoland/tap/jumble
