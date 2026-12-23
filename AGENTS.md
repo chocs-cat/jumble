@@ -79,6 +79,8 @@ go-ahead, and verifies what that publishes.
 - To redo a version's formula, run the **Formula** workflow by hand with that
   version, or locally, from a checkout of its tag:
   `uv run --script scripts/formula.py X.Y.Z --root ../jumble-vX.Y.Z > jumble.rb`.
+  A hand run for the current version also checks that `TAP_TOKEN` can push to
+  the tap, even when the formula is unchanged: do one after replacing the token.
 - To force a version, add a `Release-As: X.Y.Z` footer to a commit. To fix the
   type or wording of an already-merged pull request, add a
   `BEGIN_COMMIT_OVERRIDE` … `END_COMMIT_OVERRIDE` block with the corrected
