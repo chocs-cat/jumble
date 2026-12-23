@@ -33,7 +33,8 @@ behavior; README.md covers usage.
   pins; change the matrix in `[repokit.ci]` in `.agents/repokit.toml`, and
   keep it small: a job needs a reason there.
 - Keep `docs/spec.md`, README.md, and the CLI help text in step with any
-  behavior change, in the same pull request.
+  behavior change, in the same pull request. To write, check or update
+  README.md, use repokit's readme skill (`repokit:readme`).
 
 ## Roadmap: GitHub Issues
 
