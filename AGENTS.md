@@ -72,7 +72,7 @@ go-ahead, and verifies what that publishes.
   by trusted publishing and attaches the dists to the GitHub release, and the
   **Formula** workflow (`.github/workflows/formula.yml`) writes
   `Formula/jumble.rb` into `chocs-cat/homebrew-tap`, then audits it, installs
-  it from the tap on macOS, and runs it. The formula builds from the PyPI
+  it from the tap on Linux, and runs it. The formula builds from the PyPI
   sdist, with each runtime dependency at the version the release's `uv.lock`
   pins.
 - To redo a version's formula, run the **Formula** workflow by hand with that
