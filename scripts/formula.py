@@ -45,7 +45,7 @@ class Jumble < Formula
   include Language::Python::Virtualenv
 
   desc "Random string generator with a command-line interface and a terminal UI"
-  homepage "https://github.com/chocs-cat/jumble"
+  homepage "https://github.com/johnfoland/jumble"
   url "{url}"
   sha256 "{sha256}"
   license "MIT"

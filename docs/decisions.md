@@ -313,6 +313,7 @@ formula's test runs `jumble --version`, which the command lacked, so it gains
 one, printing the version the TUI header shows.
 
 *Where:* docs/spec.md §4, §7.1; README.md *Install*; AGENTS.md *Releases*.
+DEC-28 moves the tap.
 
 ## DEC-25: The set preview is inset one column, inside the controls' borders (2026-10)
 
@@ -331,3 +332,13 @@ The cost is that a formula problem only macOS has is no longer caught before
 users meet it.
 
 *Where:* `.github/workflows/formula.yml`; AGENTS.md *Releases*.
+
+## DEC-28: The repository and its formula live under johnfoland (2026-12)
+
+The repository moves from the `chocs-cat` organization to `johnfoland`, and
+the formula from `chocs-cat/tap` to `johnfoland/tap`, with a
+`tap_migrations.json` entry in the old tap so installs follow. Only jumble's
+formula moves; the other formulae stay in `chocs-cat/tap`.
+
+*Where:* `.github/workflows/formula.yml`; README.md *Install*; AGENTS.md
+*Releases*.

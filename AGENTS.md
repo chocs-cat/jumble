@@ -38,7 +38,7 @@ behavior; README.md covers usage.
 
 ## Roadmap: GitHub Issues
 
-The roadmap is the issue list on `chocs-cat/jumble`. Keep it current:
+The roadmap is the issue list on `johnfoland/jumble`. Keep it current:
 
 - **File ideas as issues, don't just mention them.** When you or the user
   come up with a feature, a follow-up, a bug, or a loose end you won't handle
@@ -68,11 +68,11 @@ go-ahead, and verifies what that publishes.
 - Don't edit versions or `CHANGELOG.md`; release-please owns them. It keeps a
   release pull request open, and merging it tags `vX.Y.Z` and creates the
   GitHub release. That merge is the maintainer's call.
-- A release is then published (DEC-24): the `publish` job of
+- A release is then published (DEC-24, DEC-28): the `publish` job of
   `.github/workflows/release.yml` uploads the package to PyPI as `jumble-cli`
   by trusted publishing and attaches the dists to the GitHub release, and the
   **Formula** workflow (`.github/workflows/formula.yml`) writes
-  `Formula/jumble.rb` into `chocs-cat/homebrew-tap`, then audits it, installs
+  `Formula/jumble.rb` into `johnfoland/homebrew-tap`, then audits it, installs
   it from the tap on Linux, and runs it. The formula builds from the PyPI
   sdist, with each runtime dependency at the version the release's `uv.lock`
   pins.
@@ -90,10 +90,10 @@ One-time setup, for publishing to work:
 - The `pypi` GitHub environment (exists).
 - The `RELEASE_PLEASE_TOKEN` repository secret, so release pull requests run
   CI without approval (exists).
-- The `TAP_TOKEN` organization secret: Contents read/write on
-  `chocs-cat/homebrew-tap` alone (exists).
-- A PyPI pending trusted publisher for `jumble-cli`: owner `chocs-cat`,
-  repository `jumble`, workflow `release.yml`, environment `pypi`.
+- The `TAP_TOKEN` repository secret: Contents read/write on
+  `johnfoland/homebrew-tap` alone.
+- A PyPI trusted publisher for `jumble-cli`: owner `johnfoland`, repository
+  `jumble`, workflow `release.yml`, environment `pypi`.
 
 ## Conventions
 

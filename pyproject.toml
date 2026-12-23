@@ -15,8 +15,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/chocs-cat/jumble"
-Issues = "https://github.com/chocs-cat/jumble/issues"
+Homepage = "https://github.com/johnfoland/jumble"
+Issues = "https://github.com/johnfoland/jumble/issues"
 
 [project.scripts]
 jumble = "jumble:main"
