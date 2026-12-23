@@ -3,7 +3,8 @@ name: Formula
 # Write the Homebrew formula for a version on PyPI, push it to
 # johnfoland/homebrew-tap, then audit it, install it from the tap on Linux and
 # run it. The release workflow calls this after publishing; run it by hand to
-# redo a version's formula. Pushing needs the TAP_TOKEN repository
+# redo a version's formula, or to check that TAP_TOKEN can push (it does so
+# even when the formula is unchanged). Pushing needs the TAP_TOKEN repository
 # secret: a fine-grained token with Contents read/write on
 # johnfoland/homebrew-tap alone.
 
@@ -60,6 +61,13 @@ jobs:
           git add Formula/jumble.rb
           if git diff --cached --quiet; then
             echo "the tap already has this formula"
+            # Still prove TAP_TOKEN can push, so a bad token shows up in a hand
+            # run and not in a release. GitHub refuses a dry run without write
+            # access; a new branch name can't conflict with another repo's push.
+            if ! git push --dry-run origin HEAD:refs/heads/write-check; then
+              echo "::error::TAP_TOKEN can't push to johnfoland/homebrew-tap"
+              exit 1
+            fi
             exit 0
           fi
           git commit -q -m "jumble $VERSION"
